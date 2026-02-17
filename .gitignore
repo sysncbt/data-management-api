@@ -47,5 +47,18 @@ test
 prompt
 
 server.log
+
 # Skills directory
 /skills/
+
+# Database files
+db/*.db
+db/*.db-journal
+db/*.db-shm
+db/*.db-wal
+
+# Download directory
+/download/
+
+# Internal work logs
+worklog.md
