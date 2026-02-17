@@ -1,141 +1,242 @@
-# 🚀 Welcome to Z.ai Code Scaffold
+# Data Management API System
 
-A modern, production-ready web application scaffold powered by cutting-edge technologies, designed to accelerate your development with [Z.ai](https://chat.z.ai)'s AI-powered coding assistance.
+A comprehensive API system for accessing and managing performance, fault, and configuration data with a modern web interface.
 
-## ✨ Technology Stack
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
+![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?style=flat-square&logo=prisma)
+![SQLite](https://img.shields.io/badge/SQLite-3-003B57?style=flat-square&logo=sqlite)
 
-This scaffold provides a robust foundation built with:
+## 🚀 Features
 
-### 🎯 Core Framework
-- **⚡ Next.js 16** - The React framework for production with App Router
-- **📘 TypeScript 5** - Type-safe JavaScript for better developer experience
-- **🎨 Tailwind CSS 4** - Utility-first CSS framework for rapid UI development
+- **Performance Data API**: Track system metrics (CPU, memory, disk, network, etc.)
+- **Fault Data API**: Manage system faults, errors, and incidents with severity tracking
+- **Config Data API**: Store and retrieve configuration settings
+- **Modern Web Interface**: Responsive dashboard with real-time data display
+- **RESTful API Design**: Clean, well-documented endpoints
+- **Type-Safe**: Full TypeScript implementation
+- **Database**: SQLite with Prisma ORM
 
-### 🧩 UI Components & Styling
-- **🧩 shadcn/ui** - High-quality, accessible components built on Radix UI
-- **🎯 Lucide React** - Beautiful & consistent icon library
-- **🌈 Framer Motion** - Production-ready motion library for React
-- **🎨 Next Themes** - Perfect dark mode in 2 lines of code
+## 📋 Prerequisites
 
-### 📋 Forms & Validation
-- **🎣 React Hook Form** - Performant forms with easy validation
-- **✅ Zod** - TypeScript-first schema validation
+- **Node.js** 20+ or **Bun** 1+
+- **npm** or **bun** package manager
+- **Git**
 
-### 🔄 State Management & Data Fetching
-- **🐻 Zustand** - Simple, scalable state management
-- **🔄 TanStack Query** - Powerful data synchronization for React
-- **🌐 Fetch** - Promise-based HTTP request
+## 🛠️ Installation
 
-### 🗄️ Database & Backend
-- **🗄️ Prisma** - Next-generation TypeScript ORM
-- **🔐 NextAuth.js** - Complete open-source authentication solution
-
-### 🎨 Advanced UI Features
-- **📊 TanStack Table** - Headless UI for building tables and datagrids
-- **🖱️ DND Kit** - Modern drag and drop toolkit for React
-- **📊 Recharts** - Redefined chart library built with React and D3
-- **🖼️ Sharp** - High performance image processing
-
-### 🌍 Internationalization & Utilities
-- **🌍 Next Intl** - Internationalization library for Next.js
-- **📅 Date-fns** - Modern JavaScript date utility library
-- **🪝 ReactUse** - Collection of essential React hooks for modern development
-
-## 🎯 Why This Scaffold?
-
-- **🏎️ Fast Development** - Pre-configured tooling and best practices
-- **🎨 Beautiful UI** - Complete shadcn/ui component library with advanced interactions
-- **🔒 Type Safety** - Full TypeScript configuration with Zod validation
-- **📱 Responsive** - Mobile-first design principles with smooth animations
-- **🗄️ Database Ready** - Prisma ORM configured for rapid backend development
-- **🔐 Auth Included** - NextAuth.js for secure authentication flows
-- **📊 Data Visualization** - Charts, tables, and drag-and-drop functionality
-- **🌍 i18n Ready** - Multi-language support with Next Intl
-- **🚀 Production Ready** - Optimized build and deployment settings
-- **🤖 AI-Friendly** - Structured codebase perfect for AI assistance
-
-## 🚀 Quick Start
+### 1. Clone the Repository
 
 ```bash
-# Install dependencies
+git clone https://github.com/YOUR_USERNAME/data-management-api.git
+cd data-management-api
+```
+
+### 2. Install Dependencies
+
+Using Bun (recommended):
+```bash
 bun install
+```
 
-# Start development server
+Or using npm:
+```bash
+npm install
+```
+
+### 3. Set Up Environment Variables
+
+Create a `.env` file:
+```env
+DATABASE_URL="file:./db/custom.db"
+```
+
+### 4. Initialize the Database
+
+```bash
+# Create database and apply schema
+bun run db:push
+
+# Generate Prisma Client
+bun run prisma generate
+
+# (Optional) Seed with sample data
+bun prisma/seed.ts
+```
+
+## 🎯 Usage
+
+### Development Mode
+
+```bash
 bun run dev
+```
 
-# Build for production
+The application will be available at `http://localhost:3000`
+
+### Production Mode
+
+```bash
+# Build the application
 bun run build
 
 # Start production server
-bun start
+bun run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see your application running.
+## 📚 API Documentation
 
-## 🤖 Powered by Z.ai
+See [API_DOCUMENTATION.md](./API_DOCUMENTATION.md) for complete API documentation including:
 
-This scaffold is optimized for use with [Z.ai](https://chat.z.ai) - your AI assistant for:
+- All available endpoints
+- Request/response examples
+- Query parameters
+- Error handling
+- Usage examples in multiple languages
 
-- **💻 Code Generation** - Generate components, pages, and features instantly
-- **🎨 UI Development** - Create beautiful interfaces with AI assistance  
-- **🔧 Bug Fixing** - Identify and resolve issues with intelligent suggestions
-- **📝 Documentation** - Auto-generate comprehensive documentation
-- **🚀 Optimization** - Performance improvements and best practices
+### Quick API Examples
 
-Ready to build something amazing? Start chatting with Z.ai at [chat.z.ai](https://chat.z.ai) and experience the future of AI-powered development!
-
-## 📁 Project Structure
-
-```
-src/
-├── app/                 # Next.js App Router pages
-├── components/          # Reusable React components
-│   └── ui/             # shadcn/ui components
-├── hooks/              # Custom React hooks
-└── lib/                # Utility functions and configurations
+#### Get Performance Data
+```bash
+curl http://localhost:3000/api/data/performance?metricName=cpu_usage&limit=10
 ```
 
-## 🎨 Available Features & Components
+#### Create a Fault
+```bash
+curl -X POST http://localhost:3000/api/data/fault \
+  -H "Content-Type: application/json" \
+  -d '{
+    "faultCode": "ERR-001",
+    "faultType": "Memory Leak",
+    "severity": "critical",
+    "component": "service-a",
+    "environment": "production"
+  }'
+```
 
-This scaffold includes a comprehensive set of modern web development tools:
+#### Get Configuration
+```bash
+curl http://localhost:3000/api/data/config?category=database&environment=production
+```
 
-### 🧩 UI Components (shadcn/ui)
-- **Layout**: Card, Separator, Aspect Ratio, Resizable Panels
-- **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch
-- **Feedback**: Alert, Toast (Sonner), Progress, Skeleton
-- **Navigation**: Breadcrumb, Menubar, Navigation Menu, Pagination
-- **Overlay**: Dialog, Sheet, Popover, Tooltip, Hover Card
-- **Data Display**: Badge, Avatar, Calendar
+## 🗄️ Database Schema
 
-### 📊 Advanced Data Features
-- **Tables**: Powerful data tables with sorting, filtering, pagination (TanStack Table)
-- **Charts**: Beautiful visualizations with Recharts
-- **Forms**: Type-safe forms with React Hook Form + Zod validation
+### PerformanceData
+- Metric name, value, unit, timestamp, source, tags
 
-### 🎨 Interactive Features
-- **Animations**: Smooth micro-interactions with Framer Motion
-- **Drag & Drop**: Modern drag-and-drop functionality with DND Kit
-- **Theme Switching**: Built-in dark/light mode support
+### FaultData
+- Fault code, type, severity, status, component, environment, metadata
 
-### 🔐 Backend Integration
-- **Authentication**: Ready-to-use auth flows with NextAuth.js
-- **Database**: Type-safe database operations with Prisma
-- **API Client**: HTTP requests with Fetch + TanStack Query
-- **State Management**: Simple and scalable with Zustand
+### ConfigData
+- Config key, value, category, description, environment, active status
 
-### 🌍 Production Features
-- **Internationalization**: Multi-language support with Next Intl
-- **Image Optimization**: Automatic image processing with Sharp
-- **Type Safety**: End-to-end TypeScript with Zod validation
-- **Essential Hooks**: 100+ useful React hooks with ReactUse for common patterns
+See `prisma/schema.prisma` for complete schema definition.
 
-## 🤝 Get Started with Z.ai
+## 🌐 Web Interface
 
-1. **Clone this scaffold** to jumpstart your project
-2. **Visit [chat.z.ai](https://chat.z.ai)** to access your AI coding assistant
-3. **Start building** with intelligent code generation and assistance
-4. **Deploy with confidence** using the production-ready setup
+Access the dashboard at `http://localhost:3000`:
 
----
+- **Performance Tab**: View system metrics and performance data
+- **Faults Tab**: Monitor and manage system faults
+- **Config Tab**: Manage configuration settings
 
-Built with ❤️ for the developer community. Supercharged by [Z.ai](https://chat.z.ai) 🚀
+Features:
+- Real-time data refresh
+- Color-coded severity and status badges
+- Responsive design (mobile & desktop)
+- Filtered and paginated views
+
+## 🔧 Available Scripts
+
+```bash
+# Development
+bun run dev          # Start development server
+
+# Building
+bun run build        # Build for production
+
+# Production
+bun run start        # Start production server
+
+# Database
+bun run db:push      # Push schema to database
+bun run db:studio    # Open Prisma Studio (database UI)
+
+# Code Quality
+bun run lint         # Run ESLint
+```
+
+## 📦 Project Structure
+
+```
+.
+├── prisma/
+│   ├── schema.prisma    # Database schema
+│   └── seed.ts          # Sample data seed
+├── src/
+│   ├── app/
+│   │   ├── api/
+│   │   │   └── data/    # API routes
+│   │   └── page.tsx     # Main dashboard
+│   ├── components/ui/   # shadcn/ui components
+│   ├── hooks/           # Custom React hooks
+│   └── lib/
+│       ├── db.ts        # Prisma client
+│       └── utils.ts     # Utilities
+├── API_DOCUMENTATION.md # Complete API docs
+└── package.json
+```
+
+## 🚀 Deployment
+
+### Ubuntu/Debian
+
+See the deployment guide in the project root or follow these steps:
+
+1. Install Node.js/Bun
+2. Clone the repository
+3. Install dependencies: `bun install`
+4. Build: `bun run build`
+5. Set up database: `bun run db:push`
+6. Run: `bun run start`
+
+For production, set up a systemd service and use Nginx as a reverse proxy.
+
+### Docker (Optional)
+
+```dockerfile
+FROM oven/bun:1
+WORKDIR /app
+COPY package.json bun.lockb ./
+RUN bun install
+COPY . .
+RUN bun run build
+EXPOSE 3000
+CMD ["bun", "run", "start"]
+```
+
+## 🔒 Security Notes
+
+- **Never commit** `.env` files or database files
+- The `.gitignore` is configured to exclude sensitive files
+- Use environment variables for all configuration
+- Implement authentication for production use
+- Use HTTPS in production
+
+## 🤝 Contributing
+
+Contributions are welcome! Please:
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Open a Pull Request
+
+## 📄 License
+
+This project is open source and available under your chosen license.
+
+## 📞 Support
+
+For issues, questions, or contributions, please open an issue on GitHub.
