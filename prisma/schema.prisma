@@ -30,3 +30,43 @@ model Post {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+model PerformanceData {
+  id            String   @id @default(cuid())
+  metricName    String
+  metricValue   Float
+  unit          String?
+  timestamp     DateTime @default(now())
+  source        String?
+  tags          String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model FaultData {
+  id            String   @id @default(cuid())
+  faultCode     String
+  faultType     String
+  severity      String
+  description   String?
+  status        String   @default("open")
+  timestamp     DateTime @default(now())
+  resolvedAt    DateTime?
+  component     String?
+  environment   String?
+  metadata      String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model ConfigData {
+  id            String   @id @default(cuid())
+  configKey     String   @unique
+  configValue   String
+  category      String?
+  description   String?
+  environment   String?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
